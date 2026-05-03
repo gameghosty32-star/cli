@@ -1,0 +1,12 @@
+{
+  "welcome_title": "Bem-vindo",
+  "home_message": "A aplicação iniciou com locale pt-AO e MVC explícito.",
+  "auth_greeting": "Autenticação bem-sucedida",
+  "cart_label": "Carrinho de compras",
+  "admin_label": "Área administrativa",
+  "cms_label": "Gerenciamento de conteúdo",
+  "login": "Iniciar sessão",
+  "register": "Criar conta",
+  "cart": "Carrinho",
+  "checkout": "Finalizar compra"
+}
