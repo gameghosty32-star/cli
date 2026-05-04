@@ -40,9 +40,14 @@ def register_blueprints(app):
     app.register_blueprint(cms_bp, url_prefix="/cms")
 
 
+from app.repositories import CMSRepository
+from app.services import CMSService
+
+# ... existing code ...
+
 def create_app(config_class=None):
     config_class = config_class or Config
-    app = Flask(__name__, template_folder="views/templates")
+    app = Flask(__name__, template_folder="views")
     app.config.from_object(config_class)
     if hasattr(config_class, "validate"):
         config_class.validate()
@@ -55,5 +60,17 @@ def create_app(config_class=None):
     login_manager.init_app(app)
     register_middleware(app)
     register_blueprints(app)
+
+    # Add template functions with fallback CMS service
+    @app.context_processor
+    def inject_template_vars():
+        class FallbackCMSService:
+            def get_label(self, key: str, locale: str = 'pt_AO') -> str:
+                # Return key as fallback with basic formatting
+                return key.replace('_', ' ').title()
+        cms_service = FallbackCMSService()
+        return {
+            'cms_label': cms_service.get_label
+        }
 
     return app
