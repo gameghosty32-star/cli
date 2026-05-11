@@ -329,7 +329,7 @@ def refresh():
         return {'error': 'Invalid refresh token'}, 401
 
 
-@auth_bp.route('/logout')
+@auth_bp.route('/logout', methods=['POST'])
 def logout():
     """Logout user by clearing JWT cookies"""
     response = redirect(url_for('public.home'))

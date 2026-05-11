@@ -3,6 +3,11 @@
 
 import sys
 import os
+import codecs
+
+# Set UTF-8 encoding for stdout
+sys.stdout = codecs.getwriter("utf-8")(sys.stdout.buffer, 'strict')
+
 # Add the project directory to Python path
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -14,10 +19,10 @@ def test_imports():
         from app.repositories import UserRepository
         from app.services import AuthService
         from app.models import User
-        print("✓ All imports successful")
+        print("[PASS] All imports successful")
         return True
     except Exception as e:
-        print(f"✗ Import error: {e}")
+        print(f"[FAIL] Import error: {e}")
         return False
 
 def test_app_creation():
@@ -25,10 +30,10 @@ def test_app_creation():
     try:
         from app import create_app
         app = create_app()
-        print("✓ App creation successful")
+        print("[PASS] App creation successful")
         return True
     except Exception as e:
-        print(f"✗ App creation error: {e}")
+        print(f"[FAIL] App creation error: {e}")
         return False
 
 def test_routes():
@@ -39,15 +44,16 @@ def test_routes():
         with app.app_context():
             rules = [rule.rule for rule in app.url_map.iter_rules() if rule.rule.startswith('/auth')]
             expected_routes = ['/auth/login', '/auth/register', '/auth/oauth/google', '/auth/oauth/facebook']
+            all_found = True
             for route in expected_routes:
                 if route in rules:
-                    print(f"✓ Route {route} registered")
+                    print(f"[PASS] Route {route} registered")
                 else:
-                    print(f"✗ Route {route} missing")
-                    return False
-        return True
+                    print(f"[FAIL] Route {route} missing")
+                    all_found = False
+        return all_found
     except Exception as e:
-        print(f"✗ Route test error: {e}")
+        print(f"[FAIL] Route test error: {e}")
         return False
 
 def test_templates():
@@ -61,16 +67,16 @@ def test_templates():
             html = render_template('auth/login.html')
             assert '<form' in html
             assert 'cms_label' in html
-            print("✓ Login template renders")
+            print("[PASS] Login template renders")
 
             # Test register template
             html = render_template('auth/register.html')
             assert '<form' in html
             assert 'confirm_password' in html
-            print("✓ Register template renders")
+            print("[PASS] Register template renders")
         return True
     except Exception as e:
-        print(f"✗ Template test error: {e}")
+        print(f"[FAIL] Template test error: {e}")
         return False
 
 if __name__ == '__main__':
@@ -94,8 +100,8 @@ if __name__ == '__main__':
     print(f"Tests passed: {passed}/{len(tests)}")
 
     if passed == len(tests):
-        print("🎉 All authentication system tests passed!")
+        print("All authentication system tests passed!")
         sys.exit(0)
     else:
-        print("❌ Some tests failed")
+        print("Some tests failed")
         sys.exit(1)
